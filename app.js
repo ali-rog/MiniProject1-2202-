@@ -9,6 +9,15 @@ class Course {
         this.semester = data.semester ?? "";
         this.description = data.description ?? "";
     }
+    get displayLabel(){
+        return `${this.code} - ${this.title}`;
+    }
+
+    formatDetailsText(){
+        return `${this.displayLabel} | ${this.department} | Level: ${this.level} | Credits: ${this.credits} | Instructor: ${this.instructor || "N/A"} | Semester: ${this.semester || "N/A"}`;
+    }
+
+
 }
 
 const courseFileInput = document.getElementById("courseFileInput");
@@ -31,12 +40,13 @@ function parseCoursesData(data){
     if (!Array.isArray(data)) {
         throw new Error("Invalid data format: Expected an array of courses.");
     }
-    return data.map((item) => new Course(item));
+    return data
+        .filter((item) => item !== null && typeof item === "object" && !Array.isArray(item))
+        .map((item) => new Course(item));
 }
 
 async function handleCourseFileChange(event) {
     const file = event.target.files?.[0];
-    console.log("Selected file:", file);
     setError(""); // Clear previous error message
 
     if (!file) {
@@ -49,7 +59,7 @@ async function handleCourseFileChange(event) {
         allCourses = parseCoursesData(parsedJson);
         populateFilters(allCourses);
         renderCourseList(allCourses);
-        console.log("Loaded courses:", allCourses);
+        
     }
     catch(error){
         allCourses = [];
@@ -81,7 +91,7 @@ function populateSelectOptions(selectElement, values, defaultLabel){
     defaultOption.textContent = defaultLabel;
     selectElement.appendChild(defaultOption);
 
-    const uniqueValues = [...new Set(values.filter((v) => v !== "" && v !== 0 && !Number.isNaN(v)))].sort();
+    const uniqueValues = [...new Set(values.filter((v) => v !== null && v!== undefined &&v !== "" && v !== 0 && !Number.isNaN(v)))].sort();
     uniqueValues.forEach((value) => {
         const option = document.createElement("option");
         option.value = String(value);
@@ -233,6 +243,9 @@ function getFilteredAndSortedCourses(){
         sorted.sort((a,b) =>{
             const aOrder = parseSemesterOrder(a.semester);
             const bOrder = parseSemesterOrder(b.semester);
+            if(aOrder === Number.POSITIVE_INFINITY && bOrder === Number.POSITIVE_INFINITY)return 0;
+            if(aOrder === Number.POSITIVE_INFINITY)return 1;
+            if(bOrder === Number.POSITIVE_INFINITY)return -1;
             if(typeof aOrder === "number" && typeof bOrder === "number"){
                 return bOrder - aOrder;
             }
