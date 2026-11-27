@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Explorer</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Course Explorer</h1>
+    </header>
+<main>
+    <section class="box">
+        <h2>Load Courses (JSON)</h2>
+        <input type="file" id="courseFileInput" accept=".json"/>
+        <p id="errorMessage"></p>
+    </section>
+
+    <section class="box">
+        <h2> Sort and Filter</h2>
+        <div class="controls">
+            <label for="departmentFilter">
+                Department:
+                <select id="departmentFilter">
+                    <option value="All">All</option>
+                    </select>
+            </label>
+
+            <label for="levelFilter">
+                Level:
+                <select id="levelFilter">
+                    <option value="All">All</option>
+                    </select>
+            </label>
+
+            <label for="creditsFilter">
+                Credits:
+                <select id="creditsFilter">
+                    <option value="All">All</option>
+                    </select>
+            </label>
+
+            <label for="instructorFilter">
+                Instructor:
+                <select id="instructorFilter">
+                    <option value="All">All</option>
+                    </select>
+            </label>
+
+            <label for="sortSelect">
+                Sort by:
+                <select id="sortSelect">
+                    <option value="none">None</option>
+                </select>
+            </label>
+        </div>
+    </section>
+
+    <section class="layout">
+        <div class="box">
+            <h2>Courses</h2>
+            <ul id="courseList"></ul>
+        </div>
+
+        <div class="box">
+            <h2>Course Details</h2>
+            <div id="courseDetails">
+                <p>Click a course to view details.</p>
+            </div>
+        </div>
+    </section>
+</main>
+    <script src="app.js"></script>
+</body>
+</html>
